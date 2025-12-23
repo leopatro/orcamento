@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial - Landing Pages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #0a0a0a 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(147, 51, 234, 0.1) 0%, transparent 50%);
+        }
+
+        .particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.1) 0%, rgba(147, 51, 234, 0.05) 100%);
+            border-radius: 30px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        header:hover {
+            transform: translateY(-5px);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(138, 43, 226, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            position: relative;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #e0e0e0;
+            position: relative;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 40px;
+            position: relative;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .section:hover::before {
+            left: 100%;
+        }
+
+        .section:hover {
+            transform: translateX(10px);
+            border-color: rgba(138, 43, 226, 0.5);
+            box-shadow: 0 10px 40px rgba(138, 43, 226, 0.3);
+        }
+
+        h2 {
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ffffff 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #8b5cf6, #a855f7);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            color: #a855f7;
+            margin: 25px 0 15px;
+        }
+
+        p, li {
+            line-height: 1.8;
+            color: #e0e0e0;
+            font-size: 1.1em;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 15px 0 15px 35px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        li:hover {
+            transform: translateX(10px);
+            color: #fff;
+        }
+
+        li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+            font-size: 1.3em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        li:hover::before {
+            color: #a855f7;
+            transform: translateX(5px);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2) 0%, rgba(147, 51, 234, 0.1) 100%);
+            border-left: 4px solid #8b5cf6;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #8b5cf6, #a855f7);
+            animation: slide 2s infinite;
+        }
+
+        @keyframes slide {
+            0%, 100% { transform: translateY(-100%); }
+            50% { transform: translateY(100%); }
+        }
+
+        .price-box {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.3) 0%, rgba(147, 51, 234, 0.2) 100%);
+            border: 2px solid #8b5cf6;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(138, 43, 226, 0.3), transparent 30%);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .price-box-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .price {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffffff 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+
+        .client-info {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .client-info:hover {
+            background: rgba(138, 43, 226, 0.1);
+            border-color: #8b5cf6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%);
+            border-radius: 25px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(138, 43, 226, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(138, 43, 226, 0.6);
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 1.8em; }
+            .section { padding: 30px 20px; }
+            .container { padding: 30px 15px; }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #8b5cf6, #a855f7);
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        @media (max-width: 480px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 50px 20px;
+        margin-bottom: 40px;
+    }
+
+    h1 {
+        font-size: 2em;
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        font-size: 1.05em;
+    }
+
+    h2 {
+        font-size: 1.6em;
+    }
+
+    h3 {
+        font-size: 1.3em;
+    }
+
+    p, li {
+        font-size: 1em;
+        line-height: 1.6;
+    }
+
+    .section {
+        padding: 25px 18px;
+        margin-bottom: 30px;
+    }
+
+    /* Remove deslocamentos horizontais no mobile */
+    .section:hover {
+        transform: none;
+    }
+
+    li {
+        padding-left: 28px;
+    }
+
+    li:hover {
+        transform: none;
+    }
+
+    .price-box {
+        padding: 30px 20px;
+    }
+
+    .price {
+        font-size: 2.2em;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+        padding: 16px 20px;
+        font-size: 1em;
+    }
+
+    footer {
+        padding: 40px 20px;
+    }
+
+    .client-info {
+        padding: 18px;
+    }
+
+    /* Desativa efeito de mouse no mobile */
+    .parallax-bg {
+        transform: none !important;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="parallax-bg" id="parallaxBg"></div>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <div class="container">
+        <header>
+            <h1>Proposta Comercial</h1>
+            <p class="subtitle">Desenvolvimento de Landing Pages com Integração Completa</p>
+        </header>
+
+        <section class="section">
+            <h2>Identificação do Cliente</h2>
+            <div class="client-info">
+                <p><strong>Cliente:</strong> Brenda Eltz </p>
+                <p><strong>Data:</strong> <span id="currentDate"></span></p>
+                <p><strong>Validade:</strong> 15 dias corridos a partir da data de envio</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Objetivo do Projeto</h2>
+            <p>Desenvolver 4 landing pages estratégicas com foco em captação de leads, contemplando testes A/B para 2 clientes distintos. As páginas serão estruturadas para oferecer experiência de usuário otimizada, integrações automatizadas e fluxo de gestão de leads eficiente.</p>
+        </section>
+
+        <section class="section">
+            <h2>Escopo Detalhado do Projeto</h2>
+            
+            <h3>1. Desenvolvimento das Landing Pages</h3>
+            <ul>
+                <li>Criação de 4 landing pages responsivas e otimizadas para conversão</li>
+                <li>2 variações (A/B) para cada cliente, totalizando 4 páginas distintas</li>
+                <li>Design moderno, clean e profissional adaptado à identidade visual fornecida</li>
+                <li>Estrutura otimizada para dispositivos móveis e desktop</li>
+            </ul>
+
+            <h3>2. Elementos Técnicos das Landing Pages</h3>
+            <ul>
+                <li>Incorporação de VSL (Video Sales Letter) fornecido pelo cliente</li>
+                <li>Formulário de captação de leads personalizado com validação de campos</li>
+                <li>Botão estratégico de direcionamento para WhatsApp</li>
+            </ul>
+
+            <h3>3. Integrações Automatizadas</h3>
+            <ul>
+                <li>Integração completa com CRM Trello</li>
+                <li>Criação automática de card no board do Trello a cada novo lead capturado</li>
+                <li>Testes de integração para garantir funcionamento correto</li>
+            </ul>
+
+            <h3>4. Hospedagem e Publicação</h3>
+            <ul>
+                <li>Publicação das 4 landing pages em plataforma de hospedagem</li>
+                <li>Configuração de domínio/subdomínio fornecido pelo cliente</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p><strong>⚠️ Importante:</strong> O escopo contempla estrutura, design e funcionalidades técnicas. Copywriting estratégico, redação persuasiva e estratégia de conteúdo não estão inclusos nesta proposta.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Responsabilidades do Cliente</h2>
+            <p>Para garantir o andamento adequado do projeto, o cliente deverá fornecer:</p>
+            <ul>
+                <li>Textos finalizados e revisados para todas as seções das landing pages</li>
+                <li>Vídeos (VSL) editados, finalizados e hospedados (YouTube, Vimeo ou similar)</li>
+                <li>Logotipos, imagens e demais elementos visuais em alta qualidade</li>
+                <li>Manual ou guia de identidade visual (cores, fontes, estilo)</li>
+                <li>Credenciais de acesso ao CRM e permissões necessárias</li>
+                <li>Acesso ao board do Trello com permissões de administrador ou desenvolvedor</li>
+                <li>Link de WhatsApp Business para redirecionamento (se aplicável)</li>
+                <li>Aprovação formal de layouts em até 2 dias úteis após apresentação</li>
+                <li>Retorno sobre solicitações de revisão em até 3 dias úteis</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Itens Não Inclusos no Projeto</h2>
+            <ul>
+                <li>Copywriting, redação publicitária ou criação de conteúdo estratégico</li>
+                <li>Produção, edição ou criação de vídeos (VSL)</li>
+                <li>Criação de logotipos, identidade visual ou design de marca</li>
+                <li>Fotografia, banco de imagens ou criação de ilustrações customizadas</li>
+                <li>Registro ou renovação de domínios</li>
+                <li>Gestão de tráfego pago (Google Ads, Meta Ads, etc.)</li>
+                <li>Consultorias de marketing digital ou estratégia de vendas</li>
+                <li>Configuração avançada de automações de marketing além das especificadas</li>
+                <li>Manutenção continuada após a entrega (pode ser contratada separadamente)</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Prazo de Entrega</h2>
+            <div class="highlight-box">
+                <p><strong>Prazo estimado:</strong> [20 dias úteis] a partir da aprovação da proposta e recebimento de todos os materiais do cliente.</p>
+                <p style="margin-top: 15px;">O cronograma pode ser ajustado caso haja atrasos no fornecimento de materiais, feedbacks ou aprovações por parte do cliente.</p>
+            </div>
+            
+            <h3>Etapas do Projeto</h3>
+            <ul>
+                <li><strong>Fase 1:</strong> Recebimento de materiais e briefing (1-2 dias)</li>
+                <li><strong>Fase 2:</strong> Desenvolvimento das páginas e layouts (40% do prazo)</li>
+                <li><strong>Fase 3:</strong> Implementação de integrações e testes (30% do prazo)</li>
+                <li><strong>Fase 4:</strong> Revisões e ajustes (20% do prazo)</li>
+                <li><strong>Fase 5:</strong> Publicação e entrega final (10% do prazo)</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Política de Revisões</h2>
+            <p>O projeto inclui <strong>até 2 rodadas de revisão</strong> por landing page, contemplando ajustes de:</p>
+            <ul>
+                <li>Cores, fontes e elementos visuais dentro da identidade fornecida</li>
+                <li>Posicionamento de elementos e ajustes de layout</li>
+                <li>Textos e conteúdos (desde que fornecidos pelo cliente)</li>
+                <li>Correções técnicas e de funcionalidades</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <p><strong>Observação:</strong> Alterações estruturais significativas ou mudanças de escopo após aprovação do layout serão consideradas fora do pacote de revisões e poderão gerar custo adicional, mediante análise e aprovação prévia.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Investimento</h2>
+            <div class="price-box">
+                <div class="price-box-content">
+                    <p style="font-size: 1.2em; margin-bottom: 10px;">Valor Total do Projeto</p>
+                    <div class="price">R$ 2.100,00</div>
+                    <p style="margin-top: 20px; font-size: 1.1em;">Inclui desenvolvimento completo das 4 landing pages com todas as integrações especificadas</p>
+                </div>
+            </div>
+
+            <h3>Condições de Pagamento</h3>
+            <div class="client-info">
+                <p>50% de entrada para início do projeto + 50% na entrega final]</p>
+                <p style="margin-top: 10px;">Formas aceitas: PIX, Transferência Bancária</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Garantia e Suporte</h2>
+            <ul>
+                <li>20 dias de garantia para correção de bugs ou problemas técnicos</li>
+                <li>Suporte técnico durante o período de garantia via WhatsApp ou e-mail</li>
+                <li>Após o período de garantia, suporte e manutenções podem ser contratados separadamente</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Termos e Condições</h2>
+            <ul>
+                <li>Esta proposta tem validade de 15 dias corridos</li>
+                <li>Os valores e prazos são válidos mediante aceite dentro do período de validade</li>
+                <li>O projeto inicia-se após a confirmação do pagamento da entrada e recebimento dos materiais</li>
+                <li>O cliente terá direitos de uso completo das landing pages desenvolvidas</li>
+                <li>Recomenda-se a contratação de plano de manutenção mensal para atualizações e otimizações futuras</li>
+            </ul>
+        </section>
+
+        <footer>
+            <h2>Vamos começar?</h2>
+            <p style="margin: 25px 0; font-size: 1.1em;">Estou à disposição para esclarecer qualquer dúvida e dar início ao seu projeto.</p>
+            
+            <div class="client-info" style="max-width: 600px; margin: 30px auto;">
+                <p><strong>Responsável pelo Projeto:</strong></p>
+                <p style="font-size: 1.2em; margin: 10px 0;">Leonardo Patro</p>
+                <p><strong>Contato:</strong> 51 98165-7701</p>
+                <p><strong>E-mail:</strong> contatoleonardopatro@gmail.com</p>
+            </div>
+
+            <a href="https://wa.me/5551981657701?text=Olá,%20aceito%20a%20proposta!" class="btn"><span>Aceitar Proposta</span></a>
+            
+            <p style="margin-top: 40px; color: #999; font-size: 0.95em;">Proposta gerada em <span id="footerDate"></span></p>
+        </footer>
+    </div>
+
+    <script>
+        // Data atual
+        const today = new Date();
+        const dateStr = today.toLocaleDateString('pt-BR', { 
+            day: '2-digit', 
+            month: 'long', 
+            year: 'numeric' 
+        });
+        document.getElementById('currentDate').textContent = dateStr;
+        document.getElementById('footerDate').textContent = dateStr;
+
+        // Parallax efeito no fundo
+        let scrollPos = 0;
+        window.addEventListener('scroll', () => {
+            scrollPos = window.pageYOffset;
+            document.getElementById('parallaxBg').style.transform = `translateY(${scrollPos * 0.5}px)`;
+            
+            // Scroll indicator
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollIndicator').style.width = scrolled + '%';
+        });
+
+        // Criar partículas animadas
+        function createParticles() {
+            const particleCount = 50;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(particle);
+                
+                animateParticle(particle);
+            }
+        }
+
+        function animateParticle(particle) {
+            let y = parseFloat(particle.style.top);
+            setInterval(() => {
+                y -= 0.1;
+                if (y < -5) y = 105;
+                particle.style.top = y + '%';
+            }, 50);
+        }
+
+        createParticles();
+
+        // Animação de entrada das seções
+        const sections = document.querySelectorAll('.section');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.8s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Efeito parallax no mouse
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            document.querySelector('.parallax-bg').style.transform = 
+                `translate(${mouseX * 20}px, ${mouseY * 20}px)`;
+        });
+    </script>
+</body>
+</html>
